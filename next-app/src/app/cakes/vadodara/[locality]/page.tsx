@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const loc = getLocality(localitySlug);
   if (!loc) return { title: 'Not Found' };
   return {
-    title: `Cake Delivery in ${loc.name}, Vadodara - Same Day in ${loc.etaText} | CakeConnection`,
+    title: `Best Cake Shop in ${loc.name}, Vadodara`,
     description: `Order fresh eggless cakes in ${loc.name}, Vadodara (${loc.pincode}). Delivery in ${loc.etaText}. ${loc.midnightAvailable ? 'Midnight delivery available. ' : ''}Birthday, designer, photo cakes. Free delivery above Rs.${FREE_DELIVERY_ABOVE}.`,
     keywords: [`cake delivery ${loc.name.toLowerCase()}`, `cake delivery ${loc.name.toLowerCase()} vadodara`, `${loc.pincode} cake delivery`, 'eggless cake vadodara', `birthday cake ${loc.name.toLowerCase()}`],
     alternates: { canonical: `${BASE}/cakes/vadodara/${loc.slug}` },

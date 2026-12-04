@@ -8,7 +8,7 @@ import { siteConfig } from '@/config/site.config';
 const BASE = 'https://cakeconnection.in';
 
 export const metadata: Metadata = {
-  title: 'Cake Delivery in Vadodara — Same Day & Midnight | CakeConnection',
+  title: 'Cake Delivery in Vadodara — Same Day | CakeConnection',
   description: `Order fresh eggless cakes in Vadodara. Same-day delivery by ${SAME_DAY_CUTOFF}, within 2–4 hours. Midnight delivery by ${MIDNIGHT_CUTOFF} at Rs.${MIDNIGHT_CHARGE}. Birthday, designer & photo cakes. Free delivery above Rs.${FREE_DELIVERY_ABOVE}.`,
   keywords: ['cake delivery vadodara', 'online cake order vadodara', 'same day cake delivery vadodara', 'eggless cake vadodara', 'midnight cake delivery vadodara', 'birthday cake vadodara', 'cake shop vadodara'],
   alternates: {

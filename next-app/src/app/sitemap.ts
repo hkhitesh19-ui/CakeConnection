@@ -28,9 +28,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/sweets`,       priority: 0.75, changeFrequency: 'weekly' },
     { url: `${BASE}/dry-fruits`,   priority: 0.70, changeFrequency: 'weekly' },
     // Intent / landing pages (query fan-out coverage)
-    { url: `${BASE}/midnight-cake-delivery-vadodara`,  priority: 0.90, changeFrequency: 'weekly' },
-    { url: `${BASE}/eggless-cake-delivery-vadodara`,   priority: 0.90, changeFrequency: 'weekly' },
-    { url: `${BASE}/same-day-cake-delivery-vadodara`,  priority: 0.90, changeFrequency: 'weekly' },
+    { url: `${BASE}/online-cake-delivery-vadodara`,   priority: 0.92, changeFrequency: 'weekly' },
+    { url: `${BASE}/best-cake-shop-vadodara`,         priority: 0.92, changeFrequency: 'weekly' },
+    { url: `${BASE}/eggless-cake-delivery-vadodara`,  priority: 0.90, changeFrequency: 'weekly' },
+    { url: `${BASE}/same-day-cake-delivery-vadodara`, priority: 0.90, changeFrequency: 'weekly' },
     { url: `${BASE}/birthday-cake-vadodara`,           priority: 0.90, changeFrequency: 'weekly' },
     { url: `${BASE}/anniversary-cake-vadodara`,        priority: 0.88, changeFrequency: 'weekly' },
     { url: `${BASE}/photo-cake-vadodara`,              priority: 0.88, changeFrequency: 'weekly' },
