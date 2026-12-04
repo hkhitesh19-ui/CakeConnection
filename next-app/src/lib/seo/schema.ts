@@ -123,17 +123,18 @@ export function generateLocalBusinessSchema(city: string = "Vadodara") {
     "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Exit Gate, GF9 RutuPlatina Complex, Eva Mall Rd",
+      "streetAddress": "GF9 RutuPlatina Complex, Besides Duliram Pendawala, Eva Mall Rd, Manjalpur",
       "addressLocality": city,
-      "addressRegion": "GJ",
+      "addressRegion": "Gujarat",
       "postalCode": "390011",
       "addressCountry": "IN"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 22.2700,
-      "longitude": 73.1855
+      "latitude": 22.2687,
+      "longitude": 73.1972
     },
+    "hasMap": "https://share.google/5KW2Z1K0uQxAx1VWp",
     "openingHoursSpecification": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": [
@@ -146,6 +147,8 @@ export function generateLocalBusinessSchema(city: string = "Vadodara") {
     "sameAs": [
       siteConfig.social.instagram,
       siteConfig.social.facebook,
+      "https://www.zomato.com/vadodara/cake-connection-live-cake-manjalpur",
+      "https://share.google/5KW2Z1K0uQxAx1VWp",
     ].filter(Boolean)
   };
 }

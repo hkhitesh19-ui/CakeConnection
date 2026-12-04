@@ -59,14 +59,15 @@ const localBusinessSchema = {
   url: BASE,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Exit Gate, GF9 RutuPlatina Complex, Eva Mall Rd',
-    addressLocality: 'Manjalpur, Vadodara',
+    streetAddress: 'GF9 RutuPlatina Complex, Besides Duliram Pendawala, Eva Mall Rd, Manjalpur',
+    addressLocality: 'Vadodara',
     addressRegion: 'Gujarat',
     postalCode: '390011',
     addressCountry: 'IN',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 22.2700, longitude: 73.1855 },
-  priceRange: 'Rs.Rs.',
+  geo: { '@type': 'GeoCoordinates', latitude: 22.2687, longitude: 73.1972 },
+  hasMap: 'https://share.google/5KW2Z1K0uQxAx1VWp',
+  priceRange: '₹₹',
   servesCuisine: 'Bakery',
   areaServed: LOCALITIES.map(l => ({ '@type': 'City', name: l.name })),
   openingHoursSpecification: {
@@ -75,7 +76,12 @@ const localBusinessSchema = {
     opens: '09:00',
     closes: '23:59',
   },
-  sameAs: [siteConfig.social.instagram, siteConfig.social.facebook].filter(Boolean),
+  sameAs: [
+    siteConfig.social.instagram,
+    siteConfig.social.facebook,
+    'https://www.zomato.com/vadodara/cake-connection-live-cake-manjalpur',
+    'https://share.google/5KW2Z1K0uQxAx1VWp',
+  ].filter(Boolean),
 };
 
 const itemListSchema = {
@@ -84,11 +90,11 @@ const itemListSchema = {
   name: 'Cake Categories — Vadodara Delivery',
   numberOfItems: 6,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Birthday Cakes Vadodara', url: `${BASE}/cakes?occasion=birthday` },
-    { '@type': 'ListItem', position: 2, name: 'Designer Cakes Vadodara', url: `${BASE}/cakes?type=designer` },
+    { '@type': 'ListItem', position: 1, name: 'Birthday Cakes Vadodara', url: `${BASE}/birthday-cake-vadodara` },
+    { '@type': 'ListItem', position: 2, name: 'Designer Cakes Vadodara', url: `${BASE}/designer-cake-vadodara` },
     { '@type': 'ListItem', position: 3, name: 'Eggless Cakes Vadodara',  url: `${BASE}/eggless-cake-delivery-vadodara` },
     { '@type': 'ListItem', position: 4, name: 'Photo Cakes Vadodara',    url: `${BASE}/photo-cake-vadodara` },
-    { '@type': 'ListItem', position: 5, name: 'Midnight Cakes Vadodara', url: `${BASE}/midnight-cake-delivery-vadodara` },
+    { '@type': 'ListItem', position: 5, name: 'Same-Day Cakes Vadodara', url: `${BASE}/same-day-cake-delivery-vadodara` },
     { '@type': 'ListItem', position: 6, name: 'Flower Bouquets Vadodara',url: `${BASE}/flowers/vadodara` },
   ],
 };

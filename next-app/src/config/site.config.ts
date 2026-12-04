@@ -16,10 +16,10 @@ export const siteConfig = {
     city: 'Vadodara',
     state: 'Gujarat',
     country: 'India',
-    pincode: '390007',
+    pincode: '390011',
     coordinates: {
-      lat: 22.3072,
-      lng: 73.1812,
+      lat: 22.2687,
+      lng: 73.1972,
     },
   },
 
@@ -40,8 +40,8 @@ export const siteConfig = {
 
   // Business Hours
   hours: {
-    open: '08:00',
-    close: '22:00',
+    open: '09:00',
+    close: '23:59',
     days: 'Monday - Sunday',
   },
 } as const;

@@ -41,6 +41,7 @@ export default function OrganizationSchema() {
           "latitude": 22.2687,
           "longitude": 73.1972
         },
+        "hasMap": "https://share.google/5KW2Z1K0uQxAx1VWp",
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
