@@ -135,9 +135,9 @@ export default function HeroSection() {
                       <span className="text-rose-300 text-sm md:text-xl font-serif tracking-wider font-semibold">
                         {SLIDES[0].subtitle}
                       </span>
-                      <h1 className="text-2xl md:text-5xl font-display font-bold text-white drop-shadow-md leading-tight">
+                      <h2 className="text-2xl md:text-5xl font-display font-bold text-white drop-shadow-md leading-tight">
                         {SLIDES[0].title}
-                      </h1>
+                      </h2>
                       <p className="text-xs md:text-base text-white/80 max-w-md">
                         {SLIDES[0].description}
                       </p>
