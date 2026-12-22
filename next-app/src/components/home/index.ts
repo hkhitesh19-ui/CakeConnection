@@ -23,3 +23,4 @@ export { default as TrustBadges } from './TrustBadges';
 export { default as WhyChooseUsSection } from './WhyChooseUsSection';
 
 export { default as CakeCategoryCarousel } from './CakeCategoryCarousel';
+export { default as CakeConciergeWidget } from './CakeConciergeWidget';

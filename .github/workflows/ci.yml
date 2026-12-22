@@ -1,0 +1,40 @@
+name: CakeConnection CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-app
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: next-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Regression Guardrails (Resolved_Errors.md)
+        run: npm run check:rules
+
+      - name: TypeScript Typecheck
+        run: npx tsc --noEmit
+
+      - name: Unit & API Tests (Vitest)
+        run: npm run test:unit
+
+      - name: Production Build
+        run: npm run build

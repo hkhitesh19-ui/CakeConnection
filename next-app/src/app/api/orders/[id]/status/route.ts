@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
+import { dispatchOrderStatusNotification } from '@/lib/automation/notifications';
 
 export async function PATCH(
   request: Request,
@@ -59,6 +60,16 @@ export async function PATCH(
         { success: false, message: error.message || 'Database update failed' },
         { status: 500 }
       );
+    }
+
+    if (order_status && data) {
+      dispatchOrderStatusNotification({
+        orderNumber: data.order_number || id,
+        customerName: data.customer_name || 'Customer',
+        customerEmail: data.customer_email,
+        customerPhone: data.customer_phone,
+        orderStatus: order_status,
+      }).catch(() => {});
     }
 
     return NextResponse.json({

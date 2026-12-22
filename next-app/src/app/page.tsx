@@ -16,6 +16,7 @@ import {
   FooterCTA,
   FastDeliveryCarousel,
   CakeCategoryCarousel,
+  CakeConciergeWidget,
 } from '@/components/home';
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function HomePage() {
 
       <main className="overflow-hidden bg-white text-text-primary">
         <HeroSection />
+        <CakeConciergeWidget />
         <CategoriesSection />
         <ShopByOccasion />
         {/* 1. 2 Hours Superfast Delivery */}

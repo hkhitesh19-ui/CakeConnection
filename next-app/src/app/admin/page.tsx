@@ -13,6 +13,7 @@ import {
   Activity
 } from 'lucide-react';
 import Link from 'next/link';
+import AnalyticsOverview from '@/components/admin/AnalyticsOverview';
 import {
   LineChart,
   Line,
@@ -279,6 +280,8 @@ export default function AdminDashboard() {
           </div>
         </motion.div>
       </div>
+
+      <AnalyticsOverview />
 
       {/* Recent Orders Section */}
       <motion.div

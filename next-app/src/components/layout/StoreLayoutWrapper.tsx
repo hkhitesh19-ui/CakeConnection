@@ -11,6 +11,8 @@ import { useEffect } from 'react';
 import { useSiteStore } from '@/stores';
 
 import { MobileBottomNav } from './MobileBottomNav';
+import CookieConsentBanner from './CookieConsentBanner';
+import { captureAttribution } from '@/lib/analytics/attribution';
 
 export function StoreLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -19,11 +21,12 @@ export function StoreLayoutWrapper({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     fetchSettings();
+    captureAttribution();
   }, []);
 
   const themeHex = generalSettings?.themeColor || '#D81B60';
 
-  const isCustomLanding = pathname?.startsWith('/design-') || pathname === '/homepage2' || pathname === '/homepage-gpt';
+  const isCustomLanding = pathname?.startsWith('/design-') || pathname === '/homepage2' || pathname === '/homepage-gpt' || pathname?.startsWith('/homepage-3d');
 
   if (isAdmin || isCustomLanding) {
     return (
@@ -38,6 +41,7 @@ export function StoreLayoutWrapper({ children }: { children: React.ReactNode }) 
         `}</style>
         {children}
         <WhatsAppFAB />
+        <CookieConsentBanner />
         <ToastContainer />
       </>
     );
@@ -59,6 +63,7 @@ export function StoreLayoutWrapper({ children }: { children: React.ReactNode }) 
       </main>
       <Footer />
       <WhatsAppFAB />
+      <CookieConsentBanner />
       <MobileBottomNav />
       <ToastContainer />
     </div>

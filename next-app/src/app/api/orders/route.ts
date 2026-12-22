@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
+import { checkRateLimit } from '@/lib/security/guard';
+import { trackServerConversion } from '@/lib/analytics/attribution';
 
 // ── GET: Retrieve Orders (For Admin Dashboard, Pipeline & Customer Tracking) ──
 export async function GET(request: Request) {
@@ -86,8 +88,21 @@ export async function GET(request: Request) {
 // ── POST: Create New Order ──────────────────────────────────────────
 export async function POST(request: Request) {
   try {
+    const ip = request.headers.get('x-forwarded-for') || 'local';
+    const rl = checkRateLimit(`orders-post:${ip}`, 20, 60_000);
+    if (!rl.allowed) {
+      return NextResponse.json({ success: false, message: 'Too many order requests. Please wait a minute.' }, { status: 429 });
+    }
+
     const body = await request.json();
     const orderNumber = body.order_number || `ORD-${Date.now().toString().slice(-6)}`;
+
+    trackServerConversion({
+      eventName: 'purchase',
+      orderNumber,
+      valueInr: Number(body.total || 0),
+      attribution: body.attribution,
+    }).catch(() => {});
 
     // Prepare address as JSON or clean string
     const formattedAddress = typeof body.delivery_address === 'object'
