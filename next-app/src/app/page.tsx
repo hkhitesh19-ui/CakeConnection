@@ -35,7 +35,7 @@ export default function HomePage() {
       {/* Note: In Next.js, we can just render the client component that handles state */}
       <LoadingScreen />
 
-      <main className="overflow-hidden bg-white text-text-primary">
+      <div className="overflow-hidden bg-white text-text-primary">
         <HeroSection />
         <CakeConciergeWidget />
         <CategoriesSection />
@@ -93,7 +93,7 @@ export default function HomePage() {
         <InstagramGallery />
         <FAQ />
         <FooterCTA />
-      </main>
+      </div>
     </>
   );
 }

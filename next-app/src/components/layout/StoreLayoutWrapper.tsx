@@ -27,6 +27,7 @@ export function StoreLayoutWrapper({ children }: { children: React.ReactNode }) 
   const themeHex = generalSettings?.themeColor || '#D81B60';
 
   const isCustomLanding = pathname?.startsWith('/design-') || pathname === '/homepage2' || pathname === '/homepage-gpt' || pathname?.startsWith('/homepage-3d');
+  const hasBuiltInChat = pathname === '/homepage2' || pathname?.startsWith('/homepage-3d');
 
   if (isAdmin || isCustomLanding) {
     return (
@@ -40,8 +41,8 @@ export function StoreLayoutWrapper({ children }: { children: React.ReactNode }) 
           }
         `}</style>
         {children}
-        <WhatsAppFAB />
-        <CookieConsentBanner />
+        {!hasBuiltInChat && <WhatsAppFAB />}
+        {!hasBuiltInChat && <CookieConsentBanner />}
         <ToastContainer />
       </>
     );

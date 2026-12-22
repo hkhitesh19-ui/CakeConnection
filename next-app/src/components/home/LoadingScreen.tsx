@@ -165,7 +165,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps = {}) {
             className="relative mb-4 overflow-hidden"
           >
             <motion.h1
-              className="font-display text-2xl font-light tracking-[0.3em] text-brand-cream sm:text-3xl md:text-4xl"
+              className="font-display text-2xl font-semibold tracking-[0.3em] text-brand-rose sm:text-3xl md:text-4xl"
               initial={{ clipPath: 'inset(0 100% 0 0)' }}
               animate={{ clipPath: 'inset(0 0% 0 0)' }}
               transition={{

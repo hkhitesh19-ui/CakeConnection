@@ -1115,12 +1115,7 @@ export default function CheckoutPage() {
                                   updateField('pincode', '');
                                 }
                               }}
-                              className="w-full rounded-xl bg-surface-secondary border border-border-secondary px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-brand-rose/50 transition-colors appearance-none pr-8 cursor-pointer"
-                              style={{
-                                backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23807A74' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E\")",
-                                backgroundRepeat: 'no-repeat',
-                                backgroundPosition: 'right 12px center',
-                              }}
+                              className="w-full rounded-xl bg-surface-secondary border border-border-secondary px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-brand-rose/50 transition-colors cursor-pointer"
                             >
                               <option value="">Select Delivery Area</option>
                               {VADODARA_AREAS.map((a) => (
@@ -1151,32 +1146,42 @@ export default function CheckoutPage() {
                           </div>
                         </div>
 
-                        {/* Delivery Schedule Options (Disabled) */}
+                        {/* Delivery Schedule Options */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-border-secondary/50 pt-4">
                           <div>
                             <label className="block text-xs font-semibold text-text-secondary mb-1.5 uppercase tracking-wide">
                               <Calendar className="inline h-3.5 w-3.5 mr-1 -mt-0.5" />
-                              Delivery Date (Disabled)
+                              Delivery Date <span className="text-brand-rose">*</span>
                             </label>
                             <input
-                              type="text"
-                              disabled
+                              type="date"
+                              min={hasNextDayOnlyItem ? getTomorrowString() : new Date().toISOString().split('T')[0]}
                               value={deliveryDate}
-                              className="w-full rounded-xl bg-surface-tertiary border border-border-secondary px-4 py-3 text-sm text-text-muted cursor-not-allowed opacity-80"
+                              onChange={(e) => setDeliveryDate(e.target.value)}
+                              className="w-full rounded-xl bg-surface-secondary border border-border-secondary px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-brand-rose/50 transition-colors cursor-pointer"
                             />
                           </div>
 
                           <div>
                             <label className="block text-xs font-semibold text-text-secondary mb-1.5 uppercase tracking-wide">
                               <Clock className="inline h-3.5 w-3.5 mr-1 -mt-0.5" />
-                              Time Slot (Disabled)
+                              Time Slot <span className="text-brand-rose">*</span>
                             </label>
-                            <input
-                              type="text"
-                              disabled
-                              value={deliverySlot ? formatTimeSlotDisplay(deliverySlot) : "Standard Delivery (No Fix Time)"}
-                              className="w-full rounded-xl bg-surface-tertiary border border-border-secondary px-4 py-3 text-sm text-text-muted cursor-not-allowed opacity-80"
-                            />
+                            <select
+                              value={deliverySlot}
+                              onChange={(e) => setDeliverySlot(e.target.value)}
+                              className="w-full rounded-xl bg-surface-secondary border border-border-secondary px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-brand-rose/50 transition-colors cursor-pointer"
+                            >
+                              {availableSlots.length === 0 ? (
+                                <option value="">No slots left today — choose tomorrow</option>
+                              ) : (
+                                availableSlots.map((slot) => (
+                                  <option key={slot.label} value={slot.label}>
+                                    {slot.label}
+                                  </option>
+                                ))
+                              )}
+                            </select>
                           </div>
                         </div>
 

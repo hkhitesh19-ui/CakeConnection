@@ -1375,6 +1375,30 @@ function CakesPageContent() {
                     <X className="h-3 w-3" />
                   </button>
                 ))}
+                {selectedDelivery && (
+                  <button
+                    onClick={() => onToggleDelivery(selectedDelivery)}
+                    className="flex items-center gap-1 rounded-full bg-rose-50 border border-brand-rose/40 px-2.5 py-0.5 text-xs font-medium text-brand-rose hover:bg-rose-100 transition-colors cursor-pointer"
+                  >
+                    <span>
+                      {selectedDelivery === '2hr'
+                        ? '⚡ 2 Hours Superfast'
+                        : selectedDelivery === 'same-day'
+                        ? '🚚 Same Day Delivery'
+                        : '📅 Next Day Delivery'}
+                    </span>
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+                {isBestsellerFilter && (
+                  <button
+                    onClick={onToggleBestseller}
+                    className="flex items-center gap-1 rounded-full bg-rose-50 border border-brand-rose/40 px-2.5 py-0.5 text-xs font-medium text-brand-rose hover:bg-rose-100 transition-colors cursor-pointer"
+                  >
+                    <span>⭐ Best Seller Cakes</span>
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
                 <button
                   onClick={onClearAll}
                   className="text-xs font-semibold text-gray-500 hover:text-brand-rose underline ml-2 cursor-pointer"
@@ -1405,6 +1429,10 @@ function CakesPageContent() {
                     onClearAll={onClearAll}
                     activeFilterCount={activeFilterCount}
                     products={cakeProducts}
+                    selectedDelivery={selectedDelivery}
+                    onToggleDelivery={onToggleDelivery}
+                    isBestsellerFilter={isBestsellerFilter}
+                    onToggleBestseller={onToggleBestseller}
                   />
                 </div>
               )}

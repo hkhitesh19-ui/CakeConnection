@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
+import { isAdminAuthorized, unauthorizedResponse } from '@/lib/security/guard';
 import {
   getMergedProductsList,
   formatToDbProduct,
@@ -10,6 +11,7 @@ import {
 
 // ── GET: Fetch all products (or single by ?id= or ?slug=) ──────────────
 export async function GET(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
@@ -110,6 +112,7 @@ export async function GET(request: Request) {
 
 // ── POST: Create a new product ──────────────────────────────
 export async function POST(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const body = await request.json();
     const newId = body.id || `product-${Date.now()}`;
@@ -136,6 +139,7 @@ export async function POST(request: Request) {
 
 // ── PUT: Update an existing product ─────────────────────────
 export async function PUT(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const body = await request.json();
     const { id, variants, ...productData } = body;
@@ -167,6 +171,7 @@ export async function PUT(request: Request) {
 
 // ── DELETE: Delete a product by ID ──────────────────────────
 export async function DELETE(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

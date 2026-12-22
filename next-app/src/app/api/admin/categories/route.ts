@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
+import { isAdminAuthorized, unauthorizedResponse } from '@/lib/security/guard';
 
 const MOCK_CATEGORIES = [
   { id: '1', group_name: 'By Occasion', name: 'Birthday Cakes', slug: 'birthday-cakes', display_order: 1 },
@@ -11,7 +12,8 @@ const MOCK_CATEGORIES = [
   { id: '6', group_name: 'By Flavour', name: 'Butterscotch Cakes', slug: 'butterscotch-cakes', display_order: 2 }
 ];
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ success: true, data: MOCK_CATEGORIES });
   }
@@ -30,6 +32,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ success: true, message: 'Category created (mock)' });
   }
@@ -53,6 +56,7 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   if (!isSupabaseConfigured()) {
     return NextResponse.json({ success: true, message: 'Category updated (mock)' });
   }

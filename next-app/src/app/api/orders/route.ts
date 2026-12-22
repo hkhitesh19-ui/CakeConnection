@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
-import { checkRateLimit } from '@/lib/security/guard';
+import { checkRateLimit, isAdminAuthorized, unauthorizedResponse } from '@/lib/security/guard';
 import { trackServerConversion } from '@/lib/analytics/attribution';
 
 // ── GET: Retrieve Orders (For Admin Dashboard, Pipeline & Customer Tracking) ──
@@ -12,6 +12,10 @@ export async function GET(request: Request) {
     const email = searchParams.get('email');
     const phone = searchParams.get('phone');
     const search = searchParams.get('search');
+
+    if (!orderNumber && !email && !phone && !search) {
+      if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
+    }
 
     if (!isSupabaseConfigured()) {
       return NextResponse.json({

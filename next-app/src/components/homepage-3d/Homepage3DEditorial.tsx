@@ -384,10 +384,22 @@ export default function Homepage3DEditorial({
     return realSlice.map((p: Product, idx: number) => {
       const v500 = p.variants?.find((v) => v.weight.toLowerCase().includes('500'));
       const v1kg = p.variants?.find((v) => v.weight.toLowerCase().includes('1kg') && !v.weight.includes('1.5'));
+      const v15kg = p.variants?.find((v) => v.weight.toLowerCase().includes('1.5'));
       const v2kg = p.variants?.find((v) => v.weight.toLowerCase().includes('2kg'));
-      const p500 = v500?.price || p.variants?.[0]?.price || 599;
-      const p1000 = v1kg?.price || p500 * 1.85;
-      const p2000 = v2kg?.price || p1000 * 1.9;
+      const baseFallback = v15kg?.price || p.variants?.[0]?.price || 599;
+      const p500 = v500?.price || Math.round(baseFallback * 0.55);
+      const p1000 = Math.max(p500 + 100, v1kg?.price || Math.round(baseFallback * 0.95));
+      const p2000 = Math.max(p1000 + 200, v2kg?.price || Math.round(p1000 * 1.75));
+
+      const lowerName = `${p.name} ${p.flavour || ''}`.toLowerCase();
+      const inferredCategory: CakeItemData['category'] =
+        /choco|truffle|black\s*forest|oreo|kitkat|ferrero/i.test(lowerName)
+          ? 'Chocolate Decadence'
+          : /fruit|pineapple|strawberry|mango|blueberry|berry/i.test(lowerName)
+          ? 'Fresh Fruits'
+          : p.isBestseller
+          ? 'Bestsellers'
+          : 'Celebration Specials';
 
       // Option 4 explicitly uses real catalog images in studio cutout frames;
       // Option 1/2 use real product data with clean studio images or real images
@@ -401,7 +413,7 @@ export default function Homepage3DEditorial({
         slug: p.slug,
         name: p.name,
         shortLabel: p.name.slice(0, 20).toUpperCase(),
-        category: categories[idx % categories.length],
+        category: inferredCategory,
         description: p.shortDescription || p.description?.slice(0, 110) || STUDIO_CAKES[idx % STUDIO_CAKES.length].description,
         price500g: Math.round(p500),
         price1kg: Math.round(p1000),
@@ -734,9 +746,9 @@ export default function Homepage3DEditorial({
             {/* Orbiting Cakes */}
             {displayCakes.slice(0, 7).map((cake, idx) => {
               const angle = orbitTime + (idx / 7) * Math.PI * 2;
-              // Elliptical 3D perspective orbit
-              const xPct = 50 + Math.cos(angle) * 35;
-              const yPct = 50 + Math.sin(angle) * 29;
+              // Elliptical 3D perspective orbit (clamped so tooltips never clip edges)
+              const xPct = 50 + Math.cos(angle) * 28;
+              const yPct = 50 + Math.sin(angle) * 26;
               const depth = (Math.sin(angle) + 1) / 2; // 0 (back) -> 1 (front)
               const scale = 0.78 + depth * 0.45;
               const zIndex = Math.round(10 + depth * 60);
@@ -1167,7 +1179,7 @@ export default function Homepage3DEditorial({
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{loc.name}</span>
                   </div>
-                  <div className={`text-[10px] mt-1 ${activeLocalityIdx === idx ? 'text-[#0A2919]/75' : 'text-white/50'}`}>
+                  <div className={`text-[10px] mt-1 ${activeLocalityIdx === idx ? (isCC ? 'text-white/90' : 'text-[#0A2919]/75') : 'text-white/50'}`}>
                     {loc.eta}
                   </div>
                 </button>
@@ -1370,7 +1382,7 @@ export default function Homepage3DEditorial({
       </section>
 
       {/* ─── 15. FOOTER ─── */}
-      <footer className={`${T.footerBg} py-10 px-6 pb-20`}>
+      <footer className={`${T.footerBg} py-10 px-6 pb-24`}>
         <div className="max-w-[1380px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-3">
             <img src="/logo.png" alt="Cake Connection" className="h-8 w-auto object-contain brightness-0 invert" />
@@ -1388,7 +1400,7 @@ export default function Homepage3DEditorial({
       {/* ─── FLOATING VIEW CART BUTTON & CHEF WHATSAPP WIDGET ─── */}
       <button
         onClick={() => setCartOpen(true)}
-        className={`fixed bottom-16 left-5 z-40 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold shadow-2xl border hover:scale-105 transition-transform cursor-pointer ${
+        className={`fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold shadow-2xl border hover:scale-105 transition-transform cursor-pointer ${
           isCC
             ? 'bg-[#D81B60] text-white border-white/40'
             : 'bg-[#0E3A24] text-white border-[#E6B800]/50'
@@ -1402,7 +1414,7 @@ export default function Homepage3DEditorial({
         href="https://wa.me/917203824012?text=Hi%20Cake%20Connection!%20Need%20help%20choosing%20a%20cake."
         target="_blank"
         rel="noreferrer"
-        className={`fixed bottom-16 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs font-bold ${isCC ? 'text-[#212121]' : 'text-[#0E3A24]'} shadow-2xl border ${isCC ? 'border-[#D81B60]/20' : 'border-[#0E3A24]/15'} hover:scale-105 transition-transform`}
+        className={`fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs font-bold ${isCC ? 'text-[#212121]' : 'text-[#0E3A24]'} shadow-2xl border ${isCC ? 'border-[#D81B60]/20' : 'border-[#0E3A24]/15'} hover:scale-105 transition-transform`}
       >
         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
         <MessageCircle className="w-4 h-4 text-emerald-600" />

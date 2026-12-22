@@ -30,7 +30,7 @@ export default function CookieConsentBanner() {
   };
 
   return (
-    <div className="fixed bottom-3 right-3 z-[80] max-w-sm rounded-2xl bg-white border border-gray-200 shadow-2xl p-4 text-xs text-gray-700">
+    <div className="fixed bottom-4 left-4 z-[80] max-w-xs rounded-2xl bg-white border border-gray-200 shadow-2xl p-4 text-xs text-gray-700">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 font-bold text-gray-900">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
