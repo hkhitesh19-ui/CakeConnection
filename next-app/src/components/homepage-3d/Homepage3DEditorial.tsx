@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { Cormorant_Garamond, Jost } from 'next/font/google';
 import {
   ShoppingBag,
   X,
@@ -30,19 +29,6 @@ const ThreeCakeCanvas = dynamic(() => import('./ThreeCakeCanvas'), {
       Loading 3D Cake...
     </div>
   ),
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-});
-
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-jost',
 });
 
 export type OptionMode = 1 | 2 | 3 | 4 | 5;
@@ -496,9 +482,16 @@ export default function Homepage3DEditorial({
 
   return (
     <div
-      className={`${cormorant.variable} ${jost.variable} min-h-screen ${T.pageBg}`}
-      style={{ fontFamily: 'var(--font-jost), sans-serif' }}
+      className={`min-h-screen ${T.pageBg}`}
+      style={
+        {
+          '--font-cormorant': "'Cormorant Garamond', Georgia, serif",
+          '--font-jost': "'Jost', system-ui, sans-serif",
+          fontFamily: 'var(--font-jost), sans-serif',
+        } as React.CSSProperties
+      }
     >
+      <style jsx global>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600;700&display=swap');`}</style>
       {/* ─── FLOATING LOCALHOST OPTION SWITCHER BAR ─── */}
       {showOptionSwitcher && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] flex items-center gap-1.5 rounded-full bg-[#0A2919]/95 border border-[#E6B800]/50 px-3 py-1.5 shadow-2xl backdrop-blur-md text-white max-w-[96vw] overflow-x-auto">
