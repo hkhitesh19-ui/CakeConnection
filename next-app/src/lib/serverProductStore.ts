@@ -66,35 +66,48 @@ function getStoreFilePath(): string {
   return path.join(dir, 'products-store.json');
 }
 
-function getRealCakesFilePath(): string {
-  return path.join(process.cwd(), 'src/data/realCakesData.ts');
+function getOverridesFilePath(): string {
+  const dir = path.join(process.cwd(), 'src/data');
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+  return path.join(dir, 'products-overrides.json');
 }
 
 /**
- * Load all stored overrides from products-store.json
+ * Load base seed (products-store.json) merged with persistent runtime overrides (products-overrides.json)
  */
 export function getProductOverrides(): Record<string, ProductOverride> {
+  let base: Record<string, ProductOverride> = {};
+  let runtime: Record<string, ProductOverride> = {};
   try {
-    const filePath = getStoreFilePath();
-    if (fs.existsSync(filePath)) {
-      const content = fs.readFileSync(filePath, 'utf-8');
-      return JSON.parse(content || '{}');
+    const seedPath = getStoreFilePath();
+    if (fs.existsSync(seedPath)) {
+      base = JSON.parse(fs.readFileSync(seedPath, 'utf-8') || '{}');
     }
   } catch (err) {
     console.error('[serverProductStore] Error reading products-store.json:', err);
   }
-  return {};
+  try {
+    const ovPath = getOverridesFilePath();
+    if (fs.existsSync(ovPath)) {
+      runtime = JSON.parse(fs.readFileSync(ovPath, 'utf-8') || '{}');
+    }
+  } catch (err) {
+    console.error('[serverProductStore] Error reading products-overrides.json:', err);
+  }
+  return { ...base, ...runtime };
 }
 
 /**
- * Save overrides map to products-store.json
+ * Save overrides map to gitignored products-overrides.json so deploys never overwrite live edits
  */
 export function saveProductOverrides(overrides: Record<string, ProductOverride>): void {
   try {
-    const filePath = getStoreFilePath();
+    const filePath = getOverridesFilePath();
     fs.writeFileSync(filePath, JSON.stringify(overrides, null, 2), 'utf-8');
   } catch (err) {
-    console.error('[serverProductStore] Error writing products-store.json:', err);
+    console.error('[serverProductStore] Error writing products-overrides.json:', err);
   }
 }
 
@@ -119,7 +132,7 @@ function syncMemoryAndRealCakes(productId: string, updatedOverride: ProductOverr
     inAll.updatedAt = updatedOverride.updatedAt || new Date().toISOString();
   }
 
-  // 2. Update in realCakeProducts (in-memory & on disk)
+  // 2. Update in realCakeProducts (in-memory only; never rewrite git-tracked .ts source)
   const inReal = realCakeProducts.find((p) => p.id === productId);
   if (inReal) {
     if (updatedOverride.name) inReal.name = updatedOverride.name;
@@ -133,19 +146,6 @@ function syncMemoryAndRealCakes(productId: string, updatedOverride: ProductOverr
     if (updatedOverride.isNewArrival !== undefined) inReal.isNewArrival = updatedOverride.isNewArrival;
     if (updatedOverride.deliveryOptions) inReal.deliveryOptions = updatedOverride.deliveryOptions;
     inReal.updatedAt = updatedOverride.updatedAt || new Date().toISOString();
-
-    try {
-      const realPath = getRealCakesFilePath();
-      if (fs.existsSync(realPath)) {
-        fs.writeFileSync(
-          realPath,
-          `import type { Product } from '@/types';\n\nexport const realCakeProducts: Product[] = ${JSON.stringify(realCakeProducts, null, 2)};\n`,
-          'utf-8'
-        );
-      }
-    } catch (err) {
-      console.error('[serverProductStore] Error syncing realCakesData.ts:', err);
-    }
   }
 }
 
@@ -420,18 +420,10 @@ export async function deleteProductPermanent(productId: string): Promise<boolean
     const idx = allProducts.findIndex((p) => p.id === targetId || p.slug === productId);
     if (idx !== -1) allProducts.splice(idx, 1);
 
-    // Remove from in-memory realCakeProducts & update file
+    // Remove from in-memory realCakeProducts (persisted via products-overrides.json isDeleted)
     const realIdx = realCakeProducts.findIndex((p) => p.id === targetId || p.slug === productId);
     if (realIdx !== -1) {
       realCakeProducts.splice(realIdx, 1);
-      const realPath = getRealCakesFilePath();
-      if (fs.existsSync(realPath)) {
-        fs.writeFileSync(
-          realPath,
-          `import type { Product } from '@/types';\n\nexport const realCakeProducts: Product[] = ${JSON.stringify(realCakeProducts, null, 2)};\n`,
-          'utf-8'
-        );
-      }
     }
 
     // Try Supabase delete non-blocking

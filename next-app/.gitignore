@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# runtime persistent store & test outputs
+src/data/products-overrides.json
+/test-results/

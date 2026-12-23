@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
+import { isAdminAuthorized, unauthorizedResponse } from '@/lib/security/guard';
 import { DEFAULT_ADDON_ITEMS, AddonProduct } from '@/data/addons';
 
 const SETTING_KEY = 'addon_items_catalog';
@@ -72,6 +73,7 @@ export async function GET() {
 
 // POST — Add a new addon product or Reset / Bulk update
 export async function POST(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const body = await request.json();
 
@@ -127,6 +129,7 @@ export async function POST(request: Request) {
 
 // PUT — Update an existing addon product
 export async function PUT(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const body = await request.json();
     const { id, ...updates } = body;
@@ -164,6 +167,7 @@ export async function PUT(request: Request) {
 
 // DELETE — Remove an addon product
 export async function DELETE(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');

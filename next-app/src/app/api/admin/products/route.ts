@@ -9,6 +9,8 @@ import {
   deleteProductPermanent,
 } from '@/lib/serverProductStore';
 
+export const dynamic = 'force-dynamic';
+
 // ── GET: Fetch all products (or single by ?id= or ?slug=) ──────────────
 export async function GET(request: Request) {
   if (!(await isAdminAuthorized(request))) return unauthorizedResponse();

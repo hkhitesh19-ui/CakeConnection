@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { isSupabaseConfigured } from '@/lib/db';
+import { isAdminAuthorized, unauthorizedResponse } from '@/lib/security/guard';
 import {
   getMergedProductsList,
   saveProductUpdate,
 } from '@/lib/serverProductStore';
 import * as XLSX from 'xlsx';
+
+export const dynamic = 'force-dynamic';
 
 function getVariantPrice(p: any, weightTarget: string): number | string {
   const variations = p.product_variations || p.product_variants || p.variants || [];
@@ -21,6 +24,7 @@ function getVariantPrice(p: any, weightTarget: string): number | string {
 
 // ── GET: Export Live Excel (.xlsx) or JSON for Live Grid ──────────────
 export async function GET(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format') || 'xlsx';
@@ -124,6 +128,7 @@ export async function GET(request: Request) {
 
 // ── POST: Sync/Import Updates from Excel file or Live Spreadsheet Grid ──
 export async function POST(request: Request) {
+  if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
   try {
     const contentType = request.headers.get('content-type') || '';
     let updates: any[] = [];
