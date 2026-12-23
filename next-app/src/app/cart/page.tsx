@@ -185,6 +185,14 @@ export default function CartPage() {
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [couponOpen, setCouponOpen] = useState(false);
   const [couponError, setCouponError] = useState('');
+  const [recentlyViewed, setRecentlyViewed] = useState<any[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('cc_recently_viewed');
+      if (raw) setRecentlyViewed(JSON.parse(raw).slice(0, 4));
+    } catch {}
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -212,9 +220,25 @@ export default function CartPage() {
   const freeDeliveryProgress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
   const amountToFreeDelivery = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
 
-  const handleApplyCoupon = () => {
+  const handleApplyCoupon = (overrideCode?: string) => {
     setCouponError('');
-    const codeClean = couponInput.toUpperCase().trim();
+    const codeClean = (overrideCode ?? couponInput).toUpperCase().trim();
+    if (codeClean === 'WELCOME10') {
+      if (subtotal < 499) {
+        setCouponError('Minimum purchase of ₹499 required for WELCOME10');
+        return;
+      }
+      setAppliedCoupon({
+        code: 'WELCOME10',
+        type: 'percent',
+        value: 10,
+        label: '10% off (First Order)',
+        minPurchase: 499,
+      });
+      addToast({ type: 'success', message: 'First-order coupon "WELCOME10" applied (10% OFF)!' });
+      setCouponInput('');
+      return;
+    }
     const found = coupons.find((c: any) => c.code === codeClean);
     if (!found) {
       setCouponError('Invalid coupon code');
@@ -484,16 +508,25 @@ export default function CartPage() {
                                   onKeyDown={(e) => e.key === 'Enter' && handleApplyCoupon()}
                                 />
                                 <button
-                                  onClick={handleApplyCoupon}
+                                  onClick={() => handleApplyCoupon()}
                                   className="px-4 py-2 rounded-lg bg-brand-rose text-white text-sm font-semibold hover:bg-brand-rose-dark transition-colors cursor-pointer"
                                 >
                                   Apply
                                 </button>
                               </div>
                               {couponError && <p className="text-xs text-brand-red">{couponError}</p>}
-                              <p className="text-[10px] text-text-muted">
-                                Try: {coupons.filter((c: any) => c.status === 'active').map((c: any) => c.code).join(', ') || 'WELCOME10'}
-                              </p>
+                              <div className="flex flex-wrap items-center gap-2 pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleApplyCoupon('WELCOME10')}
+                                  className="px-2.5 py-1 rounded-full bg-[#FFF0F5] border border-brand-rose/30 text-[11px] font-semibold text-brand-rose hover:bg-brand-rose hover:text-white transition-colors cursor-pointer"
+                                >
+                                  ✨ Apply WELCOME10 (10% OFF)
+                                </button>
+                                <span className="text-[10px] text-text-muted">
+                                  {coupons.filter((c: any) => c.status === 'active').map((c: any) => c.code).join(', ')}
+                                </span>
+                              </div>
                             </div>
                           )}
                         </motion.div>
@@ -535,6 +568,28 @@ export default function CartPage() {
                 </div>
               </motion.div>
             </div>
+
+            {/* Recently Viewed Cakes Strip */}
+            {recentlyViewed.length > 0 && (
+              <div className="mt-12 pt-8 border-t border-border-secondary">
+                <h2 className="text-lg font-bold text-text-primary mb-4">Recently Viewed Cakes</h2>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                  {recentlyViewed.map((rv) => (
+                    <Link
+                      key={rv.id}
+                      href={`/product/${rv.slug}`}
+                      className="group rounded-2xl bg-surface-secondary border border-border-secondary hover:border-brand-rose/40 p-3 transition-all"
+                    >
+                      <div className="aspect-square rounded-xl overflow-hidden bg-white mb-2">
+                        <img src={rv.image} alt={rv.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                      </div>
+                      <p className="text-xs font-semibold text-text-primary line-clamp-1">{rv.name}</p>
+                      <p className="text-xs font-bold text-brand-rose mt-0.5">{formatPrice(rv.price)}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </Container>
         </section>
 

@@ -563,6 +563,26 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
     return relatedProducts.filter((p) => p.category === activeRelatedTab);
   }, [relatedProducts, activeRelatedTab]);
 
+  // Record Recently Viewed for Cart/Storefront rediscovery
+  useEffect(() => {
+    if (!product) return;
+    try {
+      const key = 'cc_recently_viewed';
+      const prev: any[] = JSON.parse(localStorage.getItem(key) || '[]');
+      const entry = {
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        image: product.images?.[0]?.url || '/images/hero-cake.png',
+        price: currentPrice || product.variants?.[0]?.price || 599,
+        weight: selectedVariant?.weight || product.variants?.[0]?.weight || '500g',
+        category: product.category,
+      };
+      const next = [entry, ...prev.filter((p) => p.id !== product.id)].slice(0, 6);
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {}
+  }, [product, currentPrice, selectedVariant]);
+
   const handleAddToCart = useCallback(() => {
     if (!product) return;
 

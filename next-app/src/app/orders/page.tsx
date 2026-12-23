@@ -5,7 +5,7 @@
 // ============================================
 
 import { useState, useEffect, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import {
@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { Container } from '@/components/ui';
 import { SEOHead } from '@/components/seo/SEOHead';
+import { useCartStore, useUIStore } from '@/stores';
 import { cn, formatPrice } from '@/utils';
 
 // ── Types ────────────────────────────────────
@@ -145,6 +146,26 @@ const pageVariants = {
 
 function OrderCard({ order }: { order: OrderDisplay }) {
   const [isExpanded, setIsExpanded] = useState(true);
+  const router = useRouter();
+  const addItem = useCartStore((s) => s.addItem);
+  const addToast = useUIStore((s) => s.addToast);
+
+  const handleReorder = () => {
+    order.items.forEach((item, idx) => {
+      addItem({
+        productId: `reorder-${order.id}-${idx}`,
+        variantId: `${order.id}-${idx}-${item.weight}`,
+        name: item.name,
+        image: item.image || '/images/hero-cake.png',
+        weight: item.weight || '500g',
+        price: item.price,
+        quantity: item.qty || 1,
+        category: 'cakes',
+      });
+    });
+    addToast({ type: 'success', message: `${order.items.length} item(s) added to cart!` });
+    router.push('/cart');
+  };
   const statusConf = STATUS_CONFIG[order.status] || {
     label: order.status,
     color: 'text-gray-400',
@@ -305,11 +326,18 @@ function OrderCard({ order }: { order: OrderDisplay }) {
 
               {/* Actions */}
               <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={handleReorder}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-rose text-white text-sm font-semibold hover:bg-brand-rose-dark transition-colors cursor-pointer shadow-xs"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  One-Click Reorder
+                </button>
                 <Link 
                   href="/cakes" 
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-rose/30 text-brand-rose text-sm font-medium hover:bg-brand-rose/10 transition-colors"
                 >
-                  <RefreshCw className="h-3.5 w-3.5" />
                   Order More Treats
                 </Link>
                 <a 
