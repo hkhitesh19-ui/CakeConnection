@@ -26,30 +26,30 @@ const occasions: NavCard[] = [
   },
   {
     title: 'Anniversary Special',
-    description: 'Make love grow with premium flowers and cakes',
+    description: 'Celebrate love with handcrafted heart & red velvet cakes',
     image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13636?auto=format&fit=crop&w=600&q=80',
     href: '/anniversary-cake-vadodara',
   },
   {
-    title: 'Love & Romance',
-    description: 'Fresh red roses to express your deepest emotions',
+    title: 'Custom Cake Studio',
+    description: 'Design your own luxury cake with custom flavours & message',
     image: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80',
-    href: '/flowers/vadodara',
+    href: '/customize-cake',
   },
   {
-    title: 'Gift Combos',
-    description: 'Perfect hampers to celebrate their success',
+    title: 'Designer Theme Cakes',
+    description: 'Bespoke celebration cakes crafted fresh in Vadodara',
     image: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80',
-    href: '/combos',
+    href: '/designer-cake-vadodara',
   },
 ];
 
 const recipients: NavCard[] = [
   {
     title: 'For Her',
-    description: 'Beautiful bouquets and sweet treats she will love',
+    description: 'Velvet, truffle & fresh fruit cakes crafted to delight her',
     image: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80',
-    href: '/flowers/vadodara',
+    href: '/red-velvet-cake-vadodara',
   },
   {
     title: 'For Him',

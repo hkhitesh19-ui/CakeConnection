@@ -19,14 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/`,             priority: 1.0, changeFrequency: 'daily',   lastModified: new Date() },
     // Main city pages — highest money pages
     { url: `${BASE}/cakes/vadodara`,   priority: 0.95, changeFrequency: 'daily' },
-    { url: `${BASE}/flowers/vadodara`, priority: 0.95, changeFrequency: 'daily' },
     // Category pages
-    { url: `${BASE}/cakes`,        priority: 0.85, changeFrequency: 'daily' },
-    { url: `${BASE}/flowers`,      priority: 0.85, changeFrequency: 'daily' },
-    { url: `${BASE}/combos`,       priority: 0.80, changeFrequency: 'daily' },
-    { url: `${BASE}/chocolates`,   priority: 0.75, changeFrequency: 'weekly' },
-    { url: `${BASE}/sweets`,       priority: 0.75, changeFrequency: 'weekly' },
-    { url: `${BASE}/dry-fruits`,   priority: 0.70, changeFrequency: 'weekly' },
+    { url: `${BASE}/cakes`,          priority: 0.85, changeFrequency: 'daily' },
+    { url: `${BASE}/customize-cake`, priority: 0.85, changeFrequency: 'weekly' },
     // Intent / landing pages (query fan-out coverage)
     { url: `${BASE}/online-cake-delivery-vadodara`,   priority: 0.92, changeFrequency: 'weekly' },
     { url: `${BASE}/best-cake-shop-vadodara`,         priority: 0.92, changeFrequency: 'weekly' },
@@ -53,8 +48,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
   }))
 
-  // ✅ Dynamic product pages — all products from DB included in sitemap
-  const productPages: MetadataRoute.Sitemap = products.map(p => ({
+  // ✅ Dynamic product pages — cake products from DB included in sitemap
+  const productPages: MetadataRoute.Sitemap = products
+    .filter(p => p.category === 'cakes')
+    .map(p => ({
     url: `${BASE}/${p.category}/${p.slug}`,
     lastModified: p.updatedAt ? new Date(p.updatedAt) : new Date(),
     priority: 0.90,

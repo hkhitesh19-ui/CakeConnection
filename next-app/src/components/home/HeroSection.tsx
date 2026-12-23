@@ -10,7 +10,7 @@ const SLIDES = [
     image: '/images/banners/banner_express_3d.jpg',
     title: 'SuperFast 60-90 Min Delivery',
     subtitle: 'CakeConnection Express Vadodara',
-    description: 'Hot out of the oven! Artisan cakes & fresh flowers delivered across Vadodara in 60-90 mins.',
+    description: 'Hot out of the oven! Artisan eggless cakes delivered across Vadodara in 60-90 mins.',
     cta: 'Order Express Now',
     link: '/cakes',
     isGraphicBanner: true,
@@ -31,22 +31,6 @@ const SLIDES = [
     description: 'Freshly baked eggless cakes delivered to your doorstep in Vadodara',
     cta: 'Shop Cakes',
     link: '/cakes',
-  },
-  {
-    image: '/images/banners/banner_flowers.png',
-    title: 'Fresh Flower Bouquets',
-    subtitle: 'Express Your Emotions',
-    description: 'Hand-arranged bouquets of roses, lilies & orchids for every occasion',
-    cta: 'Shop Flowers',
-    link: '/flowers',
-  },
-  {
-    image: '/images/banners/banner_combos.png',
-    title: 'Gift Combos',
-    subtitle: 'The Perfect Combination',
-    description: 'Cake + Flowers + Teddy — make every celebration unforgettable',
-    cta: 'Shop Combos',
-    link: '/combos',
   },
   {
     image: '/images/banners/banner_delivery.png',
@@ -256,10 +240,10 @@ export default function HeroSection() {
         <Container size="md">
           <div className="text-center max-w-3xl mx-auto">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-display font-bold text-gray-900 tracking-tight mb-2">
-              Fresh Live Cake &amp; Flower Delivery in Vadodara
+              Fresh Live Cake Delivery in Vadodara
             </h1>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Looking for fresh, delicious cakes and vibrant flower bouquets in Vadodara? Cake Connection offers same-day and midnight online delivery across Vadodara, including Manjalpur, Alkapuri, and Gotri. From customized theme cakes to fresh flower combos, order online at cakeconnection.in for guaranteed freshness and on-time delivery.
+              Looking for fresh, delicious 100% eggless cakes in Vadodara? Cake Connection offers same-day and 2-hour express online delivery across Vadodara, including Manjalpur, Alkapuri, and Gotri. From customized theme cakes to signature truffle cakes, order online at cakeconnection.in for guaranteed freshness and on-time delivery.
             </p>
           </div>
         </Container>

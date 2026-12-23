@@ -4,8 +4,8 @@
 
 export const siteConfig = {
   name: 'Cake Connection',
-  tagline: 'Premium Cakes & Flower Bouquets',
-  description: 'Order premium cakes, flower bouquets, and gift combos online in Vadodara. Same day delivery available.',
+  tagline: '100% Eggless Live Cakes in Vadodara',
+  description: 'Order fresh 100% eggless live cakes, birthday & designer cakes online in Vadodara. Same day & 2-hour express delivery available.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://cakeconnection.in',
   locale: 'en_IN',
   currency: 'INR',
@@ -148,12 +148,12 @@ export const navigationConfig: NavCategory[] = [
         ],
       },
       {
-        title: 'Cake Combos',
+        title: 'Custom & Designer',
         items: [
-          { label: 'Cake Combos', href: '/combos?type=cake-combos' },
-          { label: 'Cakes And Flowers', href: '/combos?type=cake-flowers' },
-          { label: 'Cakes And Chocolates', href: '/combos?type=cake-chocolates' },
-          { label: 'Cakes And Teddies', href: '/combos?type=cake-teddies' },
+          { label: 'Build Your Own Cake', href: '/customize-cake' },
+          { label: 'Designer Cakes', href: '/designer-cake-vadodara' },
+          { label: 'Photo Print Cakes', href: '/photo-cake-vadodara' },
+          { label: '100% Eggless Cakes', href: '/eggless-cake-delivery-vadodara' },
         ],
       },
     ],
@@ -163,7 +163,7 @@ export const navigationConfig: NavCategory[] = [
         { label: 'Pinata Cakes', href: '/cakes?trending=pinata' },
         { label: 'Bento Cake', href: '/cakes?trending=bento' },
         { label: 'All Cakes', href: '/cakes' },
-        { label: 'Best Seller Cakes', href: '/cakes?sort=best-seller' },
+        { label: 'Best Seller Cakes', href: '/cakes?bestseller=true' },
       ],
     },
     promotions: [
@@ -176,48 +176,6 @@ export const navigationConfig: NavCategory[] = [
         title: 'PREMIUM CAKES',
         image: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&q=80&w=400&h=300',
         href: '/cakes?type=premium',
-      },
-    ],
-  },
-  {
-    label: 'Flower Bouquets',
-    href: '/flowers',
-    megaMenu: [
-      {
-        title: 'Flowers By Type',
-        items: [
-          { label: 'Roses', href: '/flowers?type=roses' },
-          { label: 'Lilies', href: '/flowers?type=lilies' },
-          { label: 'Orchids', href: '/flowers?type=orchids' },
-          { label: 'Carnations', href: '/flowers?type=carnations' },
-          { label: 'Gerberas', href: '/flowers?type=gerberas' },
-          { label: 'Mixed Flowers', href: '/flowers?type=mixed' },
-        ],
-      },
-      {
-        title: 'Flowers By Occasion',
-        items: [
-          { label: 'Birthday Flowers', href: '/flowers?occasion=birthday' },
-          { label: 'Anniversary Flowers', href: '/flowers?occasion=anniversary' },
-          { label: 'Love & Romance', href: '/flowers?occasion=love' },
-          { label: 'Congratulations', href: '/flowers?occasion=congratulations' },
-          { label: 'Get Well Soon', href: '/flowers?occasion=get-well' },
-        ],
-      },
-    ],
-  },
-  {
-    label: 'Combos',
-    href: '/combos',
-    megaMenu: [
-      {
-        title: 'Gift Combos',
-        items: [
-          { label: 'Cake + Flowers', href: '/combos?type=cake-flowers' },
-          { label: 'Cake + Teddy', href: '/combos?type=cake-teddy' },
-          { label: 'Flower + Teddy', href: '/combos?type=flower-teddy' },
-          { label: 'Premium Gift Hampers', href: '/combos?type=premium-hampers' },
-        ],
       },
     ],
   },
@@ -240,7 +198,7 @@ export const razorpayConfig = {
   keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || '',
   currency: 'INR',
   name: 'Cake Connection',
-  description: 'Premium Cakes & Flower Bouquets',
+  description: 'Fresh 100% Eggless Live Cakes in Vadodara',
   theme: {
     color: '#B76E79',
   },

@@ -121,7 +121,7 @@ export function Navbar() {
             {/* Top Announcement Bar */}
             <div className="bg-brand-rose/95 text-white py-1.5 px-3 text-xs sm:text-sm font-medium tracking-wide flex items-center justify-between sm:justify-center gap-2 sm:gap-4 overflow-hidden shadow-xs">
               <span className="inline-flex items-center gap-2 truncate">
-                ✨ Free Delivery Above ₹999 | Same-Day &amp; Midnight Delivery in Vadodara ✨
+                ✨ Free Delivery Above ₹999 | Same-Day &amp; 2-Hour Express Cake Delivery in Vadodara ✨
               </span>
               <div className="flex-shrink-0">
                 <ExpressDeliveryScooter

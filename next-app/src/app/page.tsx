@@ -6,7 +6,6 @@ import {
   ShopByOccasion,
   BestsellerCarousel,
   DeliveryBanner,
-  ComboGifts,
   DeliverySection,
   TrustBadges,
   WhyChooseUsSection,
@@ -82,12 +81,6 @@ export default function HomePage() {
           viewAllLink="/cakes?delivery=next-day"
         />
         <DeliveryBanner />
-        <BestsellerCarousel
-          title="Fresh Flower Bouquets"
-          category="flowers"
-          viewAllLink="/flowers"
-        />
-        <ComboGifts />
         <DeliverySection />
         <TrustBadges />
         <WhyChooseUsSection />

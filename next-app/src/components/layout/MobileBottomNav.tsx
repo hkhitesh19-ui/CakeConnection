@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Zap, Flower2, MessageCircle } from 'lucide-react';
+import { Zap, Sparkles } from 'lucide-react';
 import { cn } from '@/utils';
 import { whatsappConfig } from '@/config/site.config';
 
@@ -18,8 +18,7 @@ export function MobileBottomNav() {
   }
 
   const isHome = pathname === '/';
-  const isFastDelivery = pathname === '/cakes' && (typeof window !== 'undefined' && window.location.search.includes('fast'));
-  const isFlowers = pathname === '/flowers' || pathname?.startsWith('/flowers');
+  const isCustomize = pathname === '/customize-cake';
 
   return (
     <nav
@@ -72,28 +71,28 @@ export function MobileBottomNav() {
           </span>
         </Link>
 
-        {/* 3. Flower Bouquets */}
+        {/* 3. Build Custom Cake */}
         <Link
-          href="/flowers"
+          href="/customize-cake"
           className={cn(
             'flex flex-col items-center justify-center gap-0.5 py-1 transition-all cursor-pointer group',
-            isFlowers ? 'text-brand-rose' : 'text-gray-600 hover:text-gray-900'
+            isCustomize ? 'text-brand-rose' : 'text-gray-600 hover:text-gray-900'
           )}
         >
           <div className={cn(
             'w-8 h-8 rounded-full flex items-center justify-center transition-colors',
-            isFlowers ? 'bg-pink-50 ring-2 ring-brand-rose/30' : 'bg-gray-100/80 group-hover:bg-pink-50'
+            isCustomize ? 'bg-pink-50 ring-2 ring-brand-rose/30' : 'bg-gray-100/80 group-hover:bg-pink-50'
           )}>
-            <Flower2 className={cn(
+            <Sparkles className={cn(
               'h-4.5 w-4.5',
-              isFlowers ? 'text-brand-rose' : 'text-gray-700 group-hover:text-pink-500'
+              isCustomize ? 'text-brand-rose' : 'text-gray-700 group-hover:text-pink-500'
             )} />
           </div>
           <span className={cn(
             'text-[10px] font-bold tracking-tight',
-            isFlowers ? 'text-brand-rose font-extrabold' : 'text-gray-600'
+            isCustomize ? 'text-brand-rose font-extrabold' : 'text-gray-600'
           )}>
-            Flowers
+            Build Cake
           </span>
         </Link>
 

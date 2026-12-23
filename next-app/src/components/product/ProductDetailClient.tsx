@@ -1378,7 +1378,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                     </div>
                     <div className="space-y-1 text-xs text-[#6B5652]">
                       <div className="flex justify-between"><span>1× {product.name}</span><strong className="text-[#2B1B17]">{formatPrice(currentPrice * quantity)}</strong></div>
-                      <div className="flex justify-between"><span>1× Fresh Red Rose Bouquet</span><strong className="text-[#2B1B17]">+₹299</strong></div>
+                      <div className="flex justify-between"><span>1× Party Sparkler Candles &amp; Topper</span><strong className="text-[#2B1B17]">+₹149</strong></div>
                       <div className="flex justify-between"><span>1× Belgian Chocolate Gift Box</span><strong className="text-[#2B1B17]">+₹199</strong></div>
                     </div>
                     <button
@@ -1406,23 +1406,23 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                           deliverySlot: selectedTimeSlot || undefined,
                         });
                         addItem({
-                          productId: 'bundle-rose-bouquet',
-                          slug: 'fresh-rose-bouquet',
-                          category: 'flowers',
-                          variantId: 'bundle-rose-1',
-                          name: 'Fresh Red Rose Bouquet',
-                          image: '/images/luxury-bouquet.png',
-                          weight: '6 Stems',
-                          price: 299,
+                          productId: 'bundle-sparkler-topper',
+                          slug: 'party-sparkler-topper',
+                          category: 'cakes',
+                          variantId: 'bundle-sparkler-1',
+                          name: 'Party Sparkler Candles & Topper',
+                          image: '/images/hero-cake.png',
+                          weight: 'Set',
+                          price: 149,
                           quantity: 1,
                         });
                         addItem({
                           productId: 'bundle-choco-box',
                           slug: 'belgian-chocolate-box',
-                          category: 'combos',
+                          category: 'cakes',
                           variantId: 'bundle-choco-1',
                           name: 'Belgian Chocolate Gift Box',
-                          image: '/images/combo-gift.png',
+                          image: '/images/hero-cake.png',
                           weight: 'Box',
                           price: 199,
                           quantity: 1,
@@ -1431,7 +1431,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                       }}
                       className="mt-3 w-full py-2.5 rounded-xl bg-[#2B1B17] hover:bg-[#D81B60] text-white text-xs font-bold transition-colors cursor-pointer"
                     >
-                      Add Celebration Bundle — {formatPrice(currentPrice * quantity + 498)}
+                      Add Celebration Bundle — {formatPrice(currentPrice * quantity + 348)}
                     </button>
                   </div>
                 )}

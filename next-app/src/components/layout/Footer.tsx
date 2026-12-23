@@ -15,8 +15,7 @@ import { useInView } from '@/hooks';
 const footerLinks = {
   shop: [
     { label: 'All Cakes', href: '/cakes' },
-    { label: 'Flower Bouquets', href: '/flowers/vadodara' },
-    { label: 'Gift Combos', href: '/combos' },
+    { label: 'Build Your Own Cake', href: '/customize-cake' },
     { label: 'Same Day Delivery (2-4 Hrs)', href: '/same-day-cake-delivery-vadodara' },
     { label: '100% Eggless Cakes', href: '/eggless-cake-delivery-vadodara' },
   ],
@@ -119,7 +118,7 @@ export function Footer() {
               <img src="/logo.png" alt="Cake Connection Logo" className="w-auto h-12 object-contain" />
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed mb-6 max-w-xs">
-              Delivering happiness with premium cakes and beautiful flower bouquets across Vadodara.
+              Delivering happiness with 100% pure veg eggless live cakes across Vadodara.
             </p>
 
             {/* Social Links */}

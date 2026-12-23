@@ -11,14 +11,12 @@ interface CategoryItem {
 }
 
 const CATEGORIES: CategoryItem[] = [
-  { name: 'Bestsellers', image: '/images/hero-cake.png', href: '/cakes' },
+  { name: 'Bestsellers', image: '/images/hero-cake.png', href: '/cakes?bestseller=true' },
   { name: 'Birthday Cakes', image: '/images/red-velvet-cake.png', href: '/birthday-cake-vadodara' },
   { name: 'All Cakes', image: '/images/categories/cakes.png', href: '/cakes/vadodara' },
-  { name: 'Flower Bouquets', image: '/images/categories/flowers.png', href: '/flowers/vadodara' },
-  { name: 'Combos', image: '/images/categories/combos.png', href: '/combos' },
-  { name: 'Anniversary', image: '/images/luxury-bouquet.png', href: '/anniversary-cake-vadodara' },
+  { name: 'Custom Cake', image: '/images/categories/combos.png', href: '/customize-cake' },
+  { name: 'Anniversary', image: '/images/black-forest-cake.png', href: '/anniversary-cake-vadodara' },
   { name: 'Same Day (2h)', image: '/images/combo-gift.png', href: '/same-day-cake-delivery-vadodara' },
-  { name: 'Midnight', image: '/images/black-forest-cake.png', href: '/midnight-cake-delivery-vadodara' },
 ];
 
 export default function CategoriesSection() {
