@@ -40,6 +40,7 @@ import { mockReviews } from '@/data/products';
 import { useCartStore, useWishlistStore, useUIStore, useSiteStore, type DeliverySlot } from '@/stores';
 import type { Product, ProductVariant } from '@/types';
 import { AddonModal, type AddonProduct } from './AddonModal';
+import { trackEcommerceEvent } from '@/lib/analytics/ecommerce';
 
 // ── Animation Variants ───────────────────────
 
@@ -580,6 +581,10 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
       };
       const next = [entry, ...prev.filter((p) => p.id !== product.id)].slice(0, 6);
       localStorage.setItem(key, JSON.stringify(next));
+      trackEcommerceEvent('view_item', {
+        value: entry.price,
+        items: [{ item_id: product.id, item_name: product.name, price: entry.price, item_variant: entry.weight }],
+      });
     } catch {}
   }, [product, currentPrice, selectedVariant]);
 
@@ -628,6 +633,10 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
     }
 
     setValidationErrors({});
+    trackEcommerceEvent('add_to_cart', {
+      value: currentPrice * quantity,
+      items: [{ item_id: product.id, item_name: product.name, price: currentPrice, quantity, item_variant: selectedVariant?.weight }],
+    });
     setIsAddonModalOpen(true);
   }, [product, isCake, selectedVariant, selectedDateIndex, isDateClosed, selectedTimeSlot, addToast]);
 

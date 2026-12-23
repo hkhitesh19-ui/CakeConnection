@@ -32,6 +32,7 @@ import { SEOHead } from '@/components/seo/SEOHead';
 import CountryCodeSelect from '@/components/ui/CountryCodeSelect';
 import { cn, formatPrice, formatTimeSlotDisplay, SYSTEM_DELIVERY_INSTRUCTIONS } from '@/utils';
 import { useCartStore, useUIStore, useSiteStore } from '@/stores';
+import { trackEcommerceEvent } from '@/lib/analytics/ecommerce';
 
 // ── Types ────────────────────────────────────
 
@@ -505,6 +506,21 @@ export default function CheckoutPage() {
     return items[0]?.deliverySlot ? formatTimeSlotDisplay(items[0].deliverySlot) : '';
   });
 
+  useEffect(() => {
+    if (items.length > 0) {
+      trackEcommerceEvent('begin_checkout', {
+        value: useCartStore.getState().getTotal(),
+        items: items.map((i) => ({
+          item_id: i.productId,
+          item_name: i.name,
+          price: i.price,
+          quantity: i.quantity,
+          item_variant: i.weight,
+        })),
+      });
+    }
+  }, []);
+
   // Fetch settings on mount
   useEffect(() => {
     fetchSettings();
@@ -587,6 +603,7 @@ export default function CheckoutPage() {
       };
 
       baseSlots = baseSlots.filter((slot: any) => {
+        if (slot.isPaused || slot.maxCapacity === 0) return false;
         if (slot.cutoffHour !== undefined && slot.cutoffHour !== null && currentIstFloat >= slot.cutoffHour) {
           return false;
         }
@@ -594,6 +611,8 @@ export default function CheckoutPage() {
         if (startH === null) return true;
         return startH >= minSlotStart;
       });
+    } else {
+      baseSlots = baseSlots.filter((slot: any) => !slot.isPaused && slot.maxCapacity !== 0);
     }
 
     return baseSlots;

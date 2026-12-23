@@ -56,6 +56,8 @@ export interface DeliverySlot {
   label: string;
   isFestivalOnly?: boolean;
   cutoffHour?: number; // Cutoff hour in 24h format (e.g. 11 for 11:00 AM)
+  maxCapacity?: number; // Max orders allowed per day in this slot
+  isPaused?: boolean; // Admin can pause slot when capacity is full
 }
 
 export interface DeliverySpeedOption {

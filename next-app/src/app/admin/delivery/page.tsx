@@ -648,6 +648,49 @@ export default function AdminDelivery() {
                             />
                             <span className="text-[10px] text-gray-500">(Leaves after {slot.cutoffHour ?? 11}:00)</span>
                           </div>
+                          <div className="flex items-center gap-2 md:col-span-2 pt-1">
+                            <span className="text-xs text-gray-500">Max Daily Orders:</span>
+                            <input
+                              type="number"
+                              min="1"
+                              max="500"
+                              defaultValue={slot.maxCapacity ?? 25}
+                              onBlur={async (e) => {
+                                const cap = Math.max(1, Number(e.target.value) || 25);
+                                if (cap !== slot.maxCapacity) {
+                                  const updated = [...deliverySlots];
+                                  updated[sIdx] = { ...slot, maxCapacity: cap };
+                                  const success = await updateSetting('delivery_slots', updated);
+                                  if (success) {
+                                    addToast({ type: 'success', message: `Max capacity for ${slot.label} set to ${cap} orders.` });
+                                  }
+                                }
+                              }}
+                              className="w-16 bg-white border border-gray-200 rounded-lg px-2 py-1 text-gray-900 shadow-sm text-xs font-semibold text-center focus:outline-none focus:border-brand-rose"
+                            />
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                const updated = [...deliverySlots];
+                                const nextPaused = !slot.isPaused;
+                                updated[sIdx] = { ...slot, isPaused: nextPaused };
+                                const success = await updateSetting('delivery_slots', updated);
+                                if (success) {
+                                  addToast({
+                                    type: 'success',
+                                    message: `${slot.label} ${nextPaused ? 'paused (full)' : 'activated'}.`,
+                                  });
+                                }
+                              }}
+                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                                slot.isPaused
+                                  ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              }`}
+                            >
+                              {slot.isPaused ? 'Paused (Full)' : 'Slot Active'}
+                            </button>
+                          </div>
                         </div>
                         <button
                           onClick={() => handleDeleteSlot(slot.label)}
