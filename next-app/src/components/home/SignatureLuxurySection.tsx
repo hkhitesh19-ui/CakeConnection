@@ -224,10 +224,10 @@ export default function SignatureLuxurySection() {
                   <MessageCircle size={16} /> Order Custom Cake on WhatsApp
                 </a>
                 <Link
-                  href="/designer-cake-vadodara"
+                  href="/customize-cake"
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition-colors"
                 >
-                  Browse Designer Cakes <ArrowRight size={15} />
+                  Build Your Own Cake <ArrowRight size={15} />
                 </Link>
               </div>
             </div>

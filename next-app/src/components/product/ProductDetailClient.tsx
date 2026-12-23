@@ -30,6 +30,7 @@ import {
   ArrowLeft,
   Search,
   AlertCircle,
+  MapPin,
 } from 'lucide-react';
 
 import { Container } from '@/components/ui';
@@ -390,6 +391,8 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
   const [quantity, setQuantity] = useState(1);
   const [cakeMessage, setCakeMessage] = useState('');
+  const [pincodeInput, setPincodeInput] = useState('');
+  const [pincodeChecked, setPincodeChecked] = useState<string | null>(null);
   const [isCakeMessageOpen, setIsCakeMessageOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'description' | 'delivery' | 'reviews'>('description');
   const [mainImageIndex, setMainImageIndex] = useState(0);
@@ -1009,6 +1012,47 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                     <p className="text-[11px] text-gray-400 mt-1">
                       Free personalized message hand-piped on your cake
                     </p>
+                    {cakeMessage.trim() && (
+                      <div className="mt-2 px-3 py-1.5 rounded-lg bg-[#FFF9FB] border border-[#E9D5C3] text-xs text-[#2B1B17]">
+                        <span className="font-semibold text-[#AD1457]">Live Piping Preview:</span>{' '}
+                        <span className="italic font-serif font-bold">&ldquo;{cakeMessage.trim()}&rdquo;</span>
+                      </div>
+                    )}
+
+                    {/* (c.2) Vadodara PIN Code Delivery Checker */}
+                    <div className="mt-3 pt-3 border-t border-gray-150">
+                      <label className="text-xs font-semibold text-gray-700 flex items-center gap-1.5 mb-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-brand-rose" /> Check Vadodara Delivery PIN Code
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          maxLength={6}
+                          inputMode="numeric"
+                          value={pincodeInput}
+                          onChange={(e) => {
+                            setPincodeInput(e.target.value.replace(/\D/g, ''));
+                            setPincodeChecked(null);
+                          }}
+                          placeholder="Enter 6-digit PIN (e.g. 390011)"
+                          className="flex-1 bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-900 focus:outline-none focus:border-brand-rose"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setPincodeChecked(pincodeInput)}
+                          className="px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-brand-rose text-white text-xs font-semibold transition-colors cursor-pointer"
+                        >
+                          Check
+                        </button>
+                      </div>
+                      {pincodeChecked && pincodeChecked.length === 6 && (
+                        <p className={`mt-1.5 text-[11px] font-medium ${/^390|^391/.test(pincodeChecked) ? 'text-emerald-700' : 'text-amber-700'}`}>
+                          {/^390|^391/.test(pincodeChecked)
+                            ? `✅ Delivery available for ${pincodeChecked} (Same-day & Free delivery above ₹999)`
+                            : `⚠️ ${pincodeChecked} is outside standard Vadodara zone — confirm on WhatsApp before ordering.`}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 )}
               </motion.div>
@@ -1291,6 +1335,77 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                   />
                   {isWishlisted ? '♥ In Wishlist' : '♡ Add to Wishlist'}
                 </button>
+
+                {/* Complete Your Celebration Smart Bundle Upsell */}
+                {isCake && (
+                  <div className="mt-4 p-4 rounded-2xl bg-gradient-to-br from-[#FFF9FB] to-[#FFF2F6] border border-[#E9D5C3]">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#AD1457] flex items-center gap-1.5">
+                        <Gift className="h-3.5 w-3.5" /> Complete Your Celebration
+                      </span>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#2B1B17] text-[#F3D27A]">
+                        Free Delivery Unlocked
+                      </span>
+                    </div>
+                    <div className="space-y-1 text-xs text-[#6B5652]">
+                      <div className="flex justify-between"><span>1× {product.name}</span><strong className="text-[#2B1B17]">{formatPrice(currentPrice * quantity)}</strong></div>
+                      <div className="flex justify-between"><span>1× Fresh Red Rose Bouquet</span><strong className="text-[#2B1B17]">+₹299</strong></div>
+                      <div className="flex justify-between"><span>1× Belgian Chocolate Gift Box</span><strong className="text-[#2B1B17]">+₹199</strong></div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!selectedVariant) return;
+                        const deliveryDate =
+                          selectedDateIndex !== null && deliveryDays[selectedDateIndex]
+                            ? deliveryDays[selectedDateIndex].date.toISOString().split('T')[0]
+                            : new Date().toISOString().split('T')[0];
+                        addItem({
+                          productId: product.id,
+                          slug: product.slug,
+                          category: product.category,
+                          variantId: selectedVariant.id,
+                          name: product.name,
+                          image: product.images[0]?.url || '',
+                          weight: selectedVariant.weight,
+                          flavour: product.flavour,
+                          price: currentPrice,
+                          quantity,
+                          customMessage: cakeMessage || undefined,
+                          deliverySpeed: 'Standard Delivery',
+                          deliveryDate,
+                          deliverySlot: selectedTimeSlot || undefined,
+                        });
+                        addItem({
+                          productId: 'bundle-rose-bouquet',
+                          slug: 'fresh-rose-bouquet',
+                          category: 'flowers',
+                          variantId: 'bundle-rose-1',
+                          name: 'Fresh Red Rose Bouquet',
+                          image: '/images/luxury-bouquet.png',
+                          weight: '6 Stems',
+                          price: 299,
+                          quantity: 1,
+                        });
+                        addItem({
+                          productId: 'bundle-choco-box',
+                          slug: 'belgian-chocolate-box',
+                          category: 'combos',
+                          variantId: 'bundle-choco-1',
+                          name: 'Belgian Chocolate Gift Box',
+                          image: '/images/combo-gift.png',
+                          weight: 'Box',
+                          price: 199,
+                          quantity: 1,
+                        });
+                        addToast({ type: 'success', message: 'Celebration Bundle added to cart!' });
+                      }}
+                      className="mt-3 w-full py-2.5 rounded-xl bg-[#2B1B17] hover:bg-[#D81B60] text-white text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      Add Celebration Bundle — {formatPrice(currentPrice * quantity + 498)}
+                    </button>
+                  </div>
+                )}
               </motion.div>
 
               {/* (i) Trust Badges — Giftlaya style: white cards */}
@@ -1385,6 +1500,10 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                         ))}
                       </div>
                     )}
+                    <div className="mt-6 p-4 rounded-xl bg-[#FFF9FB] border border-[#E9D5C3]/70 text-xs text-[#6B5652] space-y-1">
+                      <p className="font-bold text-[#2B1B17]">Ingredients &amp; Allergen Info</p>
+                      <p>100% Pure Veg Eggless preparation using premium flour, fresh dairy cream, and couverture chocolate. Contains Dairy &amp; Wheat (Gluten); nut-free customization available on request.</p>
+                    </div>
                   </div>
                 )}
 
