@@ -24,3 +24,4 @@ export { default as WhyChooseUsSection } from './WhyChooseUsSection';
 
 export { default as CakeCategoryCarousel } from './CakeCategoryCarousel';
 export { default as CakeConciergeWidget } from './CakeConciergeWidget';
+export { default as SignatureLuxurySection } from './SignatureLuxurySection';

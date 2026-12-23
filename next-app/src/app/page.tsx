@@ -17,6 +17,7 @@ import {
   FastDeliveryCarousel,
   CakeCategoryCarousel,
   CakeConciergeWidget,
+  SignatureLuxurySection,
 } from '@/components/home';
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function HomePage() {
         <CakeConciergeWidget />
         <CategoriesSection />
         <ShopByOccasion />
+        <SignatureLuxurySection />
         {/* 1. 2 Hours Superfast Delivery */}
         <CakeCategoryCarousel
           title="2 Hours Superfast Delivery"
