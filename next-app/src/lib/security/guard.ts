@@ -78,6 +78,24 @@ export async function isAdminAuthorized(request?: Request): Promise<boolean> {
   }
 }
 
+export function isAgentForgeAuthorized(request: Request): { ok: boolean; status: number; message: string } {
+  const expected = process.env.AGENTFORGE_ORDER_TOKEN;
+  if (!expected) {
+    return { ok: false, status: 500, message: 'AGENTFORGE_ORDER_TOKEN is not configured' };
+  }
+  const auth = request.headers.get('authorization') || '';
+  if (!auth.startsWith('Bearer ')) {
+    return { ok: false, status: 401, message: 'Missing bearer token' };
+  }
+  const token = auth.slice(7);
+  const tokBuf = Buffer.from(token, 'utf8');
+  const expBuf = Buffer.from(expected, 'utf8');
+  if (tokBuf.length !== expBuf.length || !crypto.timingSafeEqual(tokBuf, expBuf)) {
+    return { ok: false, status: 401, message: 'Invalid bearer token' };
+  }
+  return { ok: true, status: 200, message: 'ok' };
+}
+
 export function unauthorizedResponse() {
   return NextResponse.json(
     { success: false, message: 'Unauthorized: Admin authentication required' },
