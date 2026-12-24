@@ -13,7 +13,8 @@ export async function GET(request: Request) {
     const phone = searchParams.get('phone');
     const search = searchParams.get('search');
 
-    if (!orderNumber && !email && !phone && !search) {
+    const isCustomerTrackingLookup = Boolean(orderNumber && (email || phone));
+    if (!isCustomerTrackingLookup) {
       if (!(await isAdminAuthorized(request))) return unauthorizedResponse();
     }
 

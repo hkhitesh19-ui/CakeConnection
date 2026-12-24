@@ -14,17 +14,19 @@ export async function POST(request: Request) {
     }
 
     if (!secret) {
-      console.warn('RAZORPAY_WEBHOOK_SECRET not configured. Skipping webhook verification.');
+      console.error('RAZORPAY_WEBHOOK_SECRET not configured. Rejecting webhook request.');
       return NextResponse.json({ success: false, message: 'Webhook secret not configured' }, { status: 500 });
     }
 
-    // Verify cryptographic HMAC signature from Razorpay
+    // Verify cryptographic HMAC signature from Razorpay (constant-time)
     const expectedSignature = crypto
       .createHmac('sha256', secret)
       .update(rawBody)
       .digest('hex');
 
-    if (expectedSignature !== signature) {
+    const sigBuf = Buffer.from(signature, 'utf8');
+    const expBuf = Buffer.from(expectedSignature, 'utf8');
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
       console.error('Invalid Razorpay webhook signature');
       return NextResponse.json({ success: false, message: 'Invalid webhook signature' }, { status: 400 });
     }

@@ -68,9 +68,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         const data = await res.json();
         setIsAuthenticated(!!data.authenticated);
       } catch {
-        // Fallback cookie check
-        const isAuth = document.cookie.includes('admin_auth=authenticated');
-        setIsAuthenticated(isAuth);
+        setIsAuthenticated(false);
       }
     };
     checkAuth();
