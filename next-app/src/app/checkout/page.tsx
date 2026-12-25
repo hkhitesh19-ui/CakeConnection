@@ -51,7 +51,7 @@ interface FormData {
   state: string;
   pincode: string;
   saveAddress: boolean;
-  paymentMethod: 'razorpay' | 'cod';
+  paymentMethod: 'razorpay';
   agreeTerms: boolean;
 }
 
@@ -402,6 +402,7 @@ export default function CheckoutPage() {
           city: parsed.city || 'Vadodara',
           state: parsed.state || 'Gujarat',
           saveAddress: true,
+          paymentMethod: 'razorpay',
         }));
         setHasSavedDetails(true);
       }
@@ -469,6 +470,7 @@ export default function CheckoutPage() {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isPlacing, setIsPlacing] = useState(false);
+  const [paymentIssue, setPaymentIssue] = useState<string | null>(null);
   const [orderSuccessData, setOrderSuccessData] = useState<OrderSuccessData | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [hasSavedDetails, setHasSavedDetails] = useState(false);
@@ -541,8 +543,8 @@ export default function CheckoutPage() {
     return subtotal >= 999 ? 0 : 49;
   }, [form.pincode, pincodeCharges, subtotal]);
 
-  const codCharge = form.paymentMethod === 'cod' ? 29 : 0;
-  const finalTotal = subtotal + deliveryCharge + codCharge;
+  const codCharge = 0;
+  const finalTotal = subtotal + deliveryCharge;
 
   // Check if cart has strictly Next Day Only items
   const hasNextDayOnlyItem = useMemo(() => {
@@ -706,6 +708,7 @@ export default function CheckoutPage() {
     }
     saveFormDataToStorage();
     setIsPlacing(true);
+    setPaymentIssue(null);
     
     try {
       const senderWhatsApp = form.senderWhatsApp.trim()
@@ -788,7 +791,7 @@ export default function CheckoutPage() {
             deliveryDate: deliveryDate,
             deliverySlot: finalDeliverySlot,
             paymentMethod: form.paymentMethod,
-            paymentStatus: form.paymentMethod === 'cod' ? 'Cash on Delivery (Pending)' : 'Paid Online (Verified)',
+            paymentStatus: 'Paid Online (Verified)',
             subtotal,
             deliveryCharge,
             codCharge,
@@ -838,7 +841,9 @@ export default function CheckoutPage() {
           const paymentResult = await paymentResponse.json();
 
           if (!paymentResult.success || !paymentResult.data?.orderId) {
-            addToast({ type: 'error', message: paymentResult.message || 'Failed to initialize payment gateway. Please try again.' });
+            const msg = paymentResult.message || 'Failed to initialize payment gateway. Please try again.';
+            setPaymentIssue(msg);
+            addToast({ type: 'error', message: msg });
             setIsPlacing(false);
             return;
           }
@@ -855,13 +860,15 @@ export default function CheckoutPage() {
               });
 
               if (!res || !(window as any).Razorpay) {
-                addToast({ type: 'error', message: 'Failed to load payment gateway. Please check your connection and try again.' });
+                const msg = 'Failed to load payment gateway. Please check your connection and try again.';
+                setPaymentIssue(msg);
+                addToast({ type: 'error', message: msg });
                 setIsPlacing(false);
                 return;
               }
             }
 
-            const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_live_TusWhJuT6r5IPQ';
+            const razorpayKeyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_live_TaCvfqvIMOML9j';
 
             const options = {
               key: razorpayKeyId,
@@ -916,10 +923,14 @@ export default function CheckoutPage() {
                     dispatchInvoice(finalOrderNumber);
                     addToast({ type: 'success', message: 'Payment successful! Order placed.' });
                   } else {
-                    addToast({ type: 'error', message: 'Payment verification failed. Please contact support.' });
+                    const msg = 'Payment verification failed. Please contact support on WhatsApp.';
+                    setPaymentIssue(msg);
+                    addToast({ type: 'error', message: msg });
                   }
                 } catch {
-                  addToast({ type: 'error', message: 'Payment verification error. If money was deducted, please contact support on WhatsApp.' });
+                  const msg = 'Payment verification error. If money was deducted, please message us on WhatsApp.';
+                  setPaymentIssue(msg);
+                  addToast({ type: 'error', message: msg });
                 } finally {
                   setIsPlacing(false);
                 }
@@ -933,7 +944,8 @@ export default function CheckoutPage() {
               modal: {
                 ondismiss: () => {
                   setIsPlacing(false);
-                  addToast({ type: 'info', message: 'Payment cancelled. Your cart is preserved, you can retry anytime.' });
+                  setPaymentIssue('Payment was cancelled or closed before completion.');
+                  addToast({ type: 'info', message: 'Payment cancelled. Your cart is preserved, you can retry or message us on WhatsApp.' });
                 },
               },
             };
@@ -941,46 +953,24 @@ export default function CheckoutPage() {
             const rzp = new (window as any).Razorpay(options);
             rzp.on('payment.failed', function (resp: any) {
               setIsPlacing(false);
-              addToast({ type: 'error', message: resp?.error?.description || 'Payment was declined.' });
+              const reason = resp?.error?.description || resp?.error?.reason || 'Payment was declined.';
+              setPaymentIssue(`Payment failed (${resp?.error?.code || 'GATEWAY'}): ${reason}`);
+              addToast({ type: 'error', message: reason });
             });
             rzp.open();
             return;
           }
         } catch (error) {
           console.warn('Razorpay integration error:', error);
-          alert('Failed to initialize payment gateway.');
+          setPaymentIssue('Failed to initialize payment gateway.');
           setIsPlacing(false);
           return;
-        }
-      } else {
-        // COD flow — simple order creation
-        const response = await fetch('/api/orders', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(orderPayload),
-        });
-        const result = await response.json();
-        if (result.success) {
-          const successData: OrderSuccessData = {
-            orderNumber: result.data.order_number,
-            deliveryDate,
-            deliverySlot: finalDeliverySlot,
-            senderWhatsApp,
-            total: finalTotal,
-          };
-          setOrderSuccessData(successData);
-          clearCart();
-          dispatchInvoice(result.data.order_number);
-          addToast({ type: 'success', message: 'Order placed successfully!' });
-        } else {
-          addToast({ type: 'error', message: result.message || 'Failed to place order.' });
-          alert('Failed to place order: ' + (result.message || 'Unknown error'));
         }
       }
     } catch (err) {
       console.error('Error placing order:', err);
+      setPaymentIssue('Connection error while placing order.');
       addToast({ type: 'error', message: 'Failed to place order. Connection error.' });
-      alert('Error placing order. Please try again.');
     } finally {
       setIsPlacing(false);
     }
@@ -1305,18 +1295,10 @@ export default function CheckoutPage() {
                         <div className="space-y-3">
                           <PaymentOption
                             icon={CreditCard}
-                            title="Pay Online (Razorpay)"
-                            description="Credit/Debit Card, UPI, Netbanking, Wallets — all in one"
-                            selected={form.paymentMethod === 'razorpay'}
+                            title="Pay Online (Razorpay — UPI / Cards / NetBanking)"
+                            description="100% Secure Online Payment — UPI, GPay, PhonePe, Credit/Debit Card, NetBanking"
+                            selected={true}
                             onSelect={() => updateField('paymentMethod', 'razorpay')}
-                          />
-                          <PaymentOption
-                            icon={Banknote}
-                            title="Cash on Delivery"
-                            description="Pay when your order arrives"
-                            extra="+₹29 COD handling charge"
-                            selected={form.paymentMethod === 'cod'}
-                            onSelect={() => updateField('paymentMethod', 'cod')}
                           />
                         </div>
                       </div>
@@ -1358,6 +1340,31 @@ export default function CheckoutPage() {
                           I agree to the <span className="text-brand-rose font-bold">Terms & Conditions</span> and <span className="text-brand-rose font-bold">Privacy Policy</span>. I understand that my order will be delivered to the address provided above.
                         </span>
                       </label>
+
+                      {/* WhatsApp Issue Escalation Banner (shown on any payment/checkout issue) */}
+                      {paymentIssue && (
+                        <div className="rounded-2xl bg-amber-50 border border-amber-300 p-4 space-y-2.5">
+                          <div className="flex items-start gap-2.5 text-amber-900 text-xs sm:text-sm">
+                            <AlertCircle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+                            <div>
+                              <p className="font-bold">Payment Issue: {paymentIssue}</p>
+                              <p className="text-xs text-amber-800 mt-0.5">
+                                UPI/Card se dubara try karein ya seedha apne WhatsApp se CakeConnection ko message bhejein — turant help milegi:
+                              </p>
+                            </div>
+                          </div>
+                          <a
+                            href={`https://wa.me/917203824012?text=${encodeURIComponent(
+                              `⚠️ CakeConnection Checkout/Payment Issue\n• Customer: ${form.fullName || 'Guest'} (${form.senderCountryCode}${form.senderWhatsApp || form.phone})\n• Items: ${items.map((i) => `${i.name} (${i.weight}) x${i.quantity}`).join(', ')}\n• Total: ₹${finalTotal}\n• Delivery: ${deliveryDate} | ${deliverySlot}\n• Area: ${form.deliveryArea} (${form.pincode})\n• Issue: ${paymentIssue}\nPlease help me complete this order.`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors"
+                          >
+                            <MessageCircle className="h-4 w-4" /> Send Issue to CakeConnection WhatsApp (+91 72038 24012)
+                          </a>
+                        </div>
+                      )}
 
                       {/* Action Buttons */}
                       <div className="flex gap-3">
