@@ -530,18 +530,8 @@ export default function CheckoutPage() {
 
   const subtotal = getSubtotal();
 
-  // Dynamic pincode shipping rate lookup
-  const deliveryCharge = useMemo(() => {
-    const cleanPincode = form.pincode.trim();
-    if (cleanPincode.length === 6) {
-      const match = pincodeCharges.find((p) => p.pincode === cleanPincode);
-      if (match) {
-        return match.charge;
-      }
-    }
-    // Fallback standard delivery charge (Free above 999, else 49)
-    return subtotal >= 999 ? 0 : 49;
-  }, [form.pincode, pincodeCharges, subtotal]);
+  // Free delivery across Vadodara (₹0 delivery charge)
+  const deliveryCharge = 0;
 
   const codCharge = 0;
   const finalTotal = subtotal + deliveryCharge;

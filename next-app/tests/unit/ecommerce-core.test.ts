@@ -60,7 +60,7 @@ describe('Zustand Cart Store & Delivery Charge Math', () => {
 
     expect(useCartStore.getState().getItemCount()).toBe(1);
     expect(useCartStore.getState().getSubtotal()).toBe(599);
-    expect(useCartStore.getState().getDeliveryCharge()).toBe(49);
+    expect(useCartStore.getState().getDeliveryCharge()).toBe(0);
 
     // Adding same variant increments quantity and crosses ₹999 free delivery threshold
     useCartStore.getState().addItem({

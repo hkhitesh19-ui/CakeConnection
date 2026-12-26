@@ -33,7 +33,6 @@ export function Navbar() {
   const pathname = usePathname();
   const { y: scrollY, direction } = useScrollPosition();
   const cartCount = useCartStore((s) => s.getItemCount());
-  const cartSubtotal = useCartStore((s) => s.getSubtotal());
   const wishlistCount = useWishlistStore((s) => s.getItemCount());
   const { isMobileMenuOpen, setMobileMenuOpen, isSearchOpen, setSearchOpen } =
     useUIStore();
@@ -121,7 +120,7 @@ export function Navbar() {
             {/* Top Announcement Bar */}
             <div className="bg-brand-rose/95 text-white py-1.5 px-3 text-xs sm:text-sm font-medium tracking-wide flex items-center justify-between sm:justify-center gap-2 sm:gap-4 overflow-hidden shadow-xs">
               <span className="inline-flex items-center gap-2 truncate">
-                ✨ Free Delivery Above ₹999 | Same-Day &amp; 2-Hour Express Cake Delivery in Vadodara ✨
+                ✨ Free Delivery All Over Vadodara | Same-Day &amp; 2-Hour Express Cake Delivery ✨
               </span>
               <div className="flex-shrink-0">
                 <ExpressDeliveryScooter
@@ -130,31 +129,6 @@ export function Navbar() {
                 />
               </div>
             </div>
-
-            {/* Live Free Delivery Progress Bar (visible when cart has items) */}
-            {isMounted && cartCount > 0 && (
-              <div className="bg-[#2B1B17] text-white px-3 py-1 text-[11px] sm:text-xs flex items-center justify-center gap-3 border-b border-[#C9A84C]/30">
-                {cartSubtotal >= 999 ? (
-                  <span className="text-[#F3D27A] font-semibold">
-                    🎉 Free Delivery Unlocked on your order!
-                  </span>
-                ) : (
-                  <span>
-                    Add <strong className="text-[#F3D27A]">₹{Math.ceil(999 - cartSubtotal)}</strong> more for{' '}
-                    <strong className="text-emerald-300">FREE Delivery</strong>
-                  </span>
-                )}
-                <div className="hidden sm:block w-28 h-1.5 rounded-full bg-white/15 overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#C9A84C] to-[#D81B60] transition-all duration-300"
-                    style={{ width: `${Math.min(100, (cartSubtotal / 999) * 100)}%` }}
-                  />
-                </div>
-                <Link href="/cart" className="underline text-[#F3D27A] hover:text-white font-semibold shrink-0">
-                  View Cart →
-                </Link>
-              </div>
-            )}
 
         {/* Main Navbar */}
         <nav

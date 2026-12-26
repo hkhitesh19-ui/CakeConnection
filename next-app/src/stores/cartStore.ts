@@ -77,10 +77,7 @@ export const useCartStore = create<CartState>()(
       getSubtotal: () =>
         get().items.reduce((sum, item) => sum + item.price * item.quantity, 0),
 
-      getDeliveryCharge: () => {
-        const subtotal = get().getSubtotal();
-        return subtotal >= 999 ? 0 : 49;
-      },
+      getDeliveryCharge: () => 0,
 
       getTotal: () => get().getSubtotal() + get().getDeliveryCharge(),
     }),

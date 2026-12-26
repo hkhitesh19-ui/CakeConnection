@@ -424,23 +424,6 @@ export default function CartPage() {
                     Order Summary
                   </h2>
 
-                  {/* Free delivery progress */}
-                  {subtotal < FREE_DELIVERY_THRESHOLD && (
-                    <div className="rounded-xl bg-surface-secondary p-3 border border-border-secondary">
-                      <p className="text-xs text-text-secondary mb-2">
-                        Add <span className="text-brand-rose font-semibold">{formatPrice(amountToFreeDelivery)}</span> more for <span className="text-emerald-400 font-semibold">free delivery!</span>
-                      </p>
-                      <div className="h-1.5 bg-surface-tertiary rounded-full overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={{ width: `${freeDeliveryProgress}%` }}
-                          transition={{ duration: 0.8, ease: 'easeOut' }}
-                          className="h-full bg-brand-rose rounded-full"
-                        />
-                      </div>
-                    </div>
-                  )}
-
                   {/* Price breakdown */}
                   <div className="space-y-3 text-sm">
                     <div className="flex justify-between">

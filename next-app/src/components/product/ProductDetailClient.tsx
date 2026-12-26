@@ -1077,7 +1077,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                       {pincodeChecked && pincodeChecked.length === 6 && (
                         <p className={`mt-1.5 text-[11px] font-medium ${/^390|^391/.test(pincodeChecked) ? 'text-emerald-700' : 'text-amber-700'}`}>
                           {/^390|^391/.test(pincodeChecked)
-                            ? `✅ Delivery available for ${pincodeChecked} (Same-day & Free delivery above ₹999)`
+                            ? `✅ Free same-day delivery available for ${pincodeChecked}`
                             : `⚠️ ${pincodeChecked} is outside standard Vadodara zone — confirm on WhatsApp before ordering.`}
                         </p>
                       )}
@@ -1373,7 +1373,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                         <Gift className="h-3.5 w-3.5" /> Complete Your Celebration
                       </span>
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#2B1B17] text-[#F3D27A]">
-                        Free Delivery Unlocked
+                        Celebration Bundle
                       </span>
                     </div>
                     <div className="space-y-1 text-xs text-[#6B5652]">
@@ -1443,7 +1443,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                 className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3"
               >
                 {[
-                  { icon: <Truck className="h-5 w-5" />, label: 'Free Delivery', sub: '₹999+' },
+                  { icon: <Truck className="h-5 w-5" />, label: 'Free Delivery', sub: 'All Vadodara' },
                   { icon: <Sparkles className="h-5 w-5" />, label: '100% Fresh', sub: 'Guaranteed' },
                   { icon: <Clock className="h-5 w-5" />, label: 'Express', sub: '60-90 Min' },
                   { icon: <Zap className="h-5 w-5" />, label: 'Same Day', sub: 'Available' },
